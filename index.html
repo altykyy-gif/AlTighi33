@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate">
+    <title>البوابة الإلكترونية - الأستاذ يحيى التيغي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #014d4e;
+            --primary-light: #02888a;
+            --accent-color: #D4AF37;
+            --text-main: #1a252f;
+        }
+
+        /* خلفية حية ومتحركة */
+        body {
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #f0f4f8, #e0f2f1, #fff8e1, #ffffff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 3px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease;
+        }
+
+        /* أيقونة البروفايل الحية */
+        .profile-icon-container {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid #fff;
+            box-shadow: 0 0 20px rgba(1, 77, 78, 0.3), 0 0 0 4px var(--accent-color);
+            position: relative;
+            animation: pulseGlow 3s infinite;
+        }
+
+        .profile-icon-container i {
+            font-size: 4rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 20px rgba(1, 77, 78, 0.3), 0 0 0 4px var(--accent-color); }
+            50% { box-shadow: 0 0 35px rgba(212, 175, 55, 0.6), 0 0 0 6px var(--accent-color); }
+            100% { box-shadow: 0 0 20px rgba(1, 77, 78, 0.3), 0 0 0 4px var(--accent-color); }
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.3rem;
+            margin: 10px 0 5px;
+            font-weight: 800;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .job-title {
+            color: #555;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .systems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            width: 90%;
+            max-width: 1100px;
+            padding-bottom: 60px;
+            animation: fadeInUp 1s ease;
+        }
+
+        /* تصميم البطاقات الزجاجية التفاعلية */
+        .system-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 35px 20px;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .system-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+
+        .system-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 45px rgba(1, 77, 78, 0.12);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .system-card:hover::before {
+            opacity: 1;
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f0f4f4, #e2e8e8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.05), 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .system-card:hover .icon-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            transform: rotateY(360deg) scale(1.1);
+            box-shadow: 0 10px 20px rgba(1, 77, 78, 0.3);
+        }
+
+        .icon-box i {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            transition: 0.4s;
+        }
+
+        .system-card:hover .icon-box i {
+            color: #ffffff;
+        }
+
+        .system-name {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .system-card:hover .system-name {
+            color: var(--primary-color);
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            width: 100%;
+            text-align: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            color: #666;
+            font-weight: 700;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .profile-icon-container { width: 110px; height: 110px; }
+            .profile-icon-container i { font-size: 3rem; }
+            .systems-grid { grid-template-columns: 1fr; gap: 20px;}
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="profile-icon-container">
+        <i class="fa-solid fa-user-tie"></i>
+    </div>
+    <h1 translate="no">يحيى عبدالعزيز محمد التيغي</h1>
+    <div class="job-title">رئيس قسم الإعلام والاتصال بمكتب مراقبة التربية والتعليم سلوق</div>
+</header>
+
+<div class="systems-grid">
+
+    <a href="https://yahyaaltighi-eng.github.io/YT/" class="system-card" target="_blank">
+        <div class="icon-box"><i class="fa-solid fa-user-check"></i></div>
+        <div class="system-name">إثبات المستوى</div>
+    </a>
+
+    <a href="https://yahyaaltighi-eng.github.io/Table1/" class="system-card" target="_blank">
+        <div class="icon-box"><i class="fa-solid fa-calendar-days"></i></div>
+        <div class="system-name">جداول الحصص</div>
+    </a>
+
+    <a href="https://altykyy-gif.github.io/AlTighi/" class="system-card" target="_blank">
+        <div class="icon-box"><i class="fa-solid fa-envelope-open-text"></i></div>
+        <div class="system-name">مخاطبات ومراسلات</div>
+    </a>
+
+    <a href="https://altykyy-gif.github.io/A33/" class="system-card" target="_blank">
+        <div class="icon-box"><i class="fa-solid fa-award"></i></div>
+        <div class="system-name">الكفاءة الإدارية</div>
+    </a>
+
+    <a href="https://yahyaaltighi-eng.github.io/S/" class="system-card" target="_blank">
+        <div class="icon-box"><i class="fa-solid fa-calculator"></i></div>
+        <div class="system-name">نتيجة الشهادة الإعدادية</div>
+    </a>
+
+    <a href="https://yahyaaltighi-eng.github.io/37/#" class="system-card" target="_blank">
+        <div class="icon-box"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <div class="system-name">الحضور والانصراف</div>
+    </a>
+
+</div>
+
+<footer>
+    جميع الحقوق محفوظة &copy; 2026 | تطوير الأستاذ يحيى عبدالعزيز محمد التيغي
+</footer>
+
+</body>
+</html>
